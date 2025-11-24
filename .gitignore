@@ -1,0 +1,12 @@
+archive
+cache
+*.log
+*.tmp
+downloads
+temp_processing
+processed_data
+__pycache__/
+change_detection_results/
+supabase_updates/
+change_batches/
+.env

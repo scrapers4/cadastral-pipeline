@@ -1,0 +1,31 @@
+# Core dependencies
+requests>=2.31.0
+tqdm>=4.65.0
+python-dotenv>=1.0.0
+
+# Geospatial processing
+geopandas>=0.14.0
+fiona>=1.9.0
+shapely>=2.0.0
+pyproj>=3.6.0
+
+# Data processing
+pandas>=2.0.0
+pyarrow>=14.0.0
+dask[complete]>=2023.0.0
+# Uncomment if using PySpark instead of Dask
+# pyspark>=3.5.0
+
+# Database
+supabase>=2.0.0
+
+# Web automation (for downloader)
+playwright>=1.40.0
+
+# Utilities
+psutil>=5.9.0
+aiofiles>=23.0.0
+
+# Optional for better performance
+numpy>=1.24.0
+scipy>=1.11.0

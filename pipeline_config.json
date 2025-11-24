@@ -1,0 +1,53 @@
+{
+  "directories": {
+    "downloads": "./downloads",
+    "temp": "./temp_processing",
+    "cache": "./cache",
+    "batches": "./change_batches",
+    "archive": "./archive"
+  },
+  "scripts": {
+    "downloader": "florida_cadastral_auto_downloader.py",
+    "change_detector": "change_detector.py",
+    "gdb_processor": "pyspark_gdb_processor.py",
+    "supabase_updater": "supabase_updater.py"
+  },
+  "supabase": {
+    "url": "https://tu-proyecto.supabase.co",
+    "key": "tu-api-key",
+    "table": "florida_parcels"
+  },
+  "processing": {
+    "chunk_size": 25000,
+    "batch_size": 1000,
+    "num_workers": 4,
+    "memory_per_worker": "12GB",
+    "target_crs": "EPSG:4326"
+  },
+  "change_detection": {
+    "hash_fields": [
+      "PARCEL_NO",
+      "OWNER_NAME",
+      "SITE_ADDR",
+      "ACRES_CALC"
+    ],
+    "batch_output_size": 10000,
+    "use_cache": true
+  },
+  "schedule": {
+    "enabled": false,
+    "cron": "0 3 * * *",
+    "timezone": "America/New_York"
+  },
+  "notifications": {
+    "enabled": false,
+    "email": "",
+    "slack_webhook": ""
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "./logs/pipeline.log",
+    "rotate": true,
+    "max_size": "100MB"
+  }
+}
